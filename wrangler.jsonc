@@ -1,0 +1,21 @@
+{
+  "name": "bnicheer-site",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-03-30",
+  "routes": [
+    {
+      "pattern": "www.bnicheer.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "bnicheer.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}

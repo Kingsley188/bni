@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNI威跃分会第三届大事纪</title>
+<style>
+:root {
+    --paper: #f6f0e6;
+    --paper-top: #fbf8f1;
+    --card: #fffdf8;
+    --card-soft: #fff8ef;
+    --ink: #2d2621;
+    --muted: #6b6157;
+    --accent: #9f2f2f;
+    --accent-deep: #7d1f1f;
+    --gold: #b88a43;
+    --gold-soft: #e8d5b1;
+    --line: #dfcfb7;
+    --line-strong: #cdb48c;
+    --shadow: rgba(98, 68, 37, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ddd4c7;
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 11mm 11mm 9mm;
+    background:
+        radial-gradient(circle at top right, rgba(184, 138, 67, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--paper-top), var(--paper));
+    box-shadow: 0 18px 48px rgba(55, 38, 20, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.32), transparent 24%, transparent 76%, rgba(255, 255, 255, 0.18)),
+        linear-gradient(180deg, rgba(184, 138, 67, 0.05), transparent 18%);
+    pointer-events: none;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+}
+
+.top-rule {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 7mm;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 16%, var(--line-strong) 84%, transparent);
+    position: relative;
+}
+
+.top-rule::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 1px;
+    box-shadow: 0 0 0 5px var(--paper-top);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 7.5mm;
+}
+
+h1 {
+    margin: 0 0 3mm;
+    color: var(--accent-deep);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", serif;
+    font-size: 27pt;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: 1pt;
+}
+
+.subtitle {
+    max-width: 168mm;
+    margin: 0 auto;
+    padding: 3.5mm 5mm;
+    border-top: 1px solid rgba(184, 138, 67, 0.24);
+    border-bottom: 1px solid rgba(184, 138, 67, 0.24);
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.subtitle p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 11pt;
+    line-height: 1.75;
+}
+
+.subtitle strong {
+    color: var(--accent-deep);
+    font-weight: 800;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6mm;
+    margin-bottom: 7mm;
+}
+
+.card {
+    min-height: 73mm;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--card), var(--card-soft));
+    border: 1px solid var(--line);
+    border-radius: 5mm;
+    overflow: hidden;
+    box-shadow: 0 10px 20px var(--shadow);
+    position: relative;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3.2mm;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.card-head {
+    position: relative;
+    padding: 7mm 6mm 4.6mm;
+    border-bottom: 1px solid rgba(205, 180, 140, 0.36);
+}
+
+.card-month {
+    margin: 0;
+    color: var(--accent-deep);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", serif;
+    font-size: 18.5pt;
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.card-theme {
+    margin-top: 2.4mm;
+    color: var(--gold);
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 0.3pt;
+}
+
+.card-number {
+    position: absolute;
+    top: 5.4mm;
+    right: 5.4mm;
+    color: rgba(184, 138, 67, 0.15);
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 34pt;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.card-body {
+    padding: 4.2mm 6mm 5.4mm;
+    flex: 1;
+}
+
+.card-body ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.4mm;
+}
+
+.card-body li {
+    display: grid;
+    grid-template-columns: 16mm minmax(0, 1fr);
+    gap: 2.8mm;
+    align-items: start;
+    padding-bottom: 1.8mm;
+    border-bottom: 1px solid rgba(223, 207, 183, 0.55);
+}
+
+.card-body li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.week {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 6.4mm;
+    padding: 0 2mm;
+    border-radius: 999px;
+    background: rgba(159, 47, 47, 0.08);
+    color: var(--accent);
+    font-size: 8.6pt;
+    font-weight: 800;
+    letter-spacing: 0.2pt;
+}
+
+.event-text {
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.48;
+    word-break: break-word;
+}
+
+footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38mm;
+    gap: 8mm;
+    align-items: center;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(205, 180, 140, 0.6);
+}
+
+.footer-copy {
+    display: grid;
+    grid-template-columns: 40mm minmax(0, 1fr);
+    gap: 5mm;
+    align-items: center;
+    padding: 5mm 5.5mm;
+    border: 1px solid rgba(205, 180, 140, 0.38);
+    border-radius: 4mm;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24mm;
+    padding-right: 4mm;
+    border-right: 1px solid rgba(205, 180, 140, 0.5);
+}
+
+.footer-brand img {
+    width: 100%;
+    max-width: 34mm;
+    max-height: 18mm;
+    display: block;
+    object-fit: contain;
+    object-position: center top;
+}
+
+.footer-story {
+    display: grid;
+    gap: 1.8mm;
+}
+
+.footer-story p {
+    margin: 0;
+}
+
+.story-founded {
+    color: var(--muted);
+    font-size: 9.5pt;
+    font-weight: 600;
+    letter-spacing: 0.2pt;
+}
+
+.story-quote {
+    color: var(--accent-deep);
+    font-family: "Songti SC", "STSong", "Source Han Serif SC", serif;
+    font-size: 13.2pt;
+    font-weight: 800;
+    line-height: 1.42;
+}
+
+.story-explain {
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.5;
+}
+
+.qr-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2mm;
+}
+
+.qr-box {
+    width: 34mm;
+    height: 34mm;
+    padding: 2mm;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: 4mm;
+    box-shadow: 0 8px 16px rgba(98, 68, 37, 0.12);
+}
+
+.qr-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    border-radius: 2mm;
+}
+
+.qr-caption {
+    margin: 0;
+    color: var(--muted);
+    font-size: 8.5pt;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media screen {
+    body {
+        padding: 16px 0 28px;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+    }
+
+    .sheet {
+        margin: 0;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+    <div class="page-content">
+        <div class="top-rule"></div>
+
+        <header>
+            <h1>BNI威跃分会第三届大事纪</h1>
+            <div class="subtitle">
+                <p><strong>本届目标：</strong>会员 55 人，生意引荐额 1 个亿</p>
+                <p><strong>本届主题：</strong>跃来跃开心，人人有信心</p>
+            </div>
+        </header>
+
+        <section class="grid">
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">四月份</div>
+                    <div class="card-theme">高质量早会月</div>
+                    <div class="card-number">04</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">全员出席·早到之星·六点半俱乐部</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">道具大咖秀·道具之星</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">25秒互相介绍</span></li>
+                        <li><span class="week">第四周</span><span class="event-text">精彩25秒自我介绍·脱稿+道具·25秒之星</span></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">五月份</div>
+                    <div class="card-theme">高价值嘉宾月</div>
+                    <div class="card-number">05</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">跨境出海+人工智能·主题邀约周</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">行业联盟齐PK·领先联盟评比</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">人人有嘉宾·人气王评比</span></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">六月份</div>
+                    <div class="card-theme">生意突破月</div>
+                    <div class="card-number">06</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">威跃一周年团建狂欢 🎉</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">巧用工具·链接曝光</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">全员一对一·企业走访</span></li>
+                        <li><span class="week">第四周</span><span class="event-text">生意破蛋·重点关怀</span></li>
+                        <li><span class="week">第五周</span><span class="event-text">高质量引荐</span></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">七月份</div>
+                    <div class="card-theme">协力联盟月</div>
+                    <div class="card-number">07</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">行业联盟主题活动一</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">行业联盟主题活动二</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">行业联盟主题活动三</span></li>
+                        <li><span class="week">第四周</span><span class="event-text">行业联盟主题活动四</span></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">八月份</div>
+                    <div class="card-theme">生意20倍加速月</div>
+                    <div class="card-number">08</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">加速链接曝光·跨分会观察团</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">加速链接曝光·绿灯提升</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">跨分会同行业联盟</span></li>
+                        <li><span class="week">第四周</span><span class="event-text">跨分会同行业联盟</span></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div class="card-month">九月份</div>
+                    <div class="card-theme">学习传承月</div>
+                    <div class="card-number">09</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><span class="week">第一周</span><span class="event-text">目标检视</span></li>
+                        <li><span class="week">第二周</span><span class="event-text">学习成长</span></li>
+                        <li><span class="week">第三周</span><span class="event-text">文化传承</span></li>
+                        <li><span class="week">第四周</span><span class="event-text">分会换届</span></li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <footer>
+            <div class="footer-copy">
+                <div class="footer-brand">
+                    <img src="bni-logo.png" alt="BNI 商标">
+                </div>
+                <div class="footer-story">
+                    <p class="story-founded">威跃分会成立于2025年6月10日</p>
+                    <p class="story-quote">BNI的理念是：Givers Gain 先舍后得</p>
+                    <p class="story-explain">如果我为你带来生意，你也会为我带来生意</p>
+                </div>
+            </div>
+
+            <div class="qr-block">
+                <div class="qr-box">
+                    <img src="image.png" alt="威跃早会微信二维码">
+                </div>
+                <p class="qr-caption">扫码添加微信<br>报名威跃早会</p>
+            </div>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

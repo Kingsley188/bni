@@ -1,0 +1,10 @@
+{
+  "name": "bnicheer-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler@4.78.0 dev --local",
+    "check": "npx wrangler@4.78.0 deploy --dry-run",
+    "deploy": "npx wrangler@4.78.0 deploy"
+  }
+}
